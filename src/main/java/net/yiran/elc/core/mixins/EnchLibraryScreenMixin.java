@@ -9,6 +9,7 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.world.item.enchantment.Enchantment;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -16,7 +17,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Locale;
 
-@Mixin(EnchLibraryScreen.class)
+@Pseudo
+@Mixin(targets = {"dev.shadowsoffire.apotheosis.ench.library.EnchLibraryScreen", "com.uberhelixx.enchlibathome.client.screen.LibraryScreen"})
 public class EnchLibraryScreenMixin {
     @Shadow(remap = false)
     protected EditBox filter;
